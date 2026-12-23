@@ -23,6 +23,7 @@ public:
 
   void set_config(const domain::Config& config);
   void trigger_rescan();
+  void remove_stale_records();
 
 signals:
   void records_changed();

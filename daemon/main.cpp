@@ -115,6 +115,7 @@ int main(int argc, char* argv[]) {
   appimage_manager::daemon::DirectoryWatcher watcher(
     registry, launch_settings_repository, applications_dir, self_path, &app);
   watcher.set_config(config);
+  watcher.remove_stale_records();
 
   QObject* dbus_server = new QObject(&app);
   new appimage_manager::daemon::DBusManagerAdaptor(

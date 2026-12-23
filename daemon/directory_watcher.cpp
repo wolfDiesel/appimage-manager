@@ -90,6 +90,11 @@ void DirectoryWatcher::scan_directory(const std::string& dir_path) {
   scan_.execute(single, on_added, self_path_, ensure_desktop_with_icon);
 }
 
+void DirectoryWatcher::remove_stale_records() {
+  for (const auto& dir : config_.watch_directories)
+    remove_stale_records_for_directory(dir);
+}
+
 void DirectoryWatcher::remove_stale_records_for_directory(const std::string& dir_path) {
   fs::path base(dir_path);
   if (!fs::is_directory(base))
